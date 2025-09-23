@@ -3,7 +3,7 @@ import { Fragment } from 'react';
 import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
 import '@/styles/global.css';
 import CrmRoutes from '@/route';
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
+import {  SidebarProvider } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/layout/sidebar/app-sidebar";
 import { SiteHeader } from '@/components/layout/header';
 // export default function Layout({ children }: { children: React.ReactNode }) {

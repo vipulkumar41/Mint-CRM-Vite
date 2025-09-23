@@ -78,13 +78,15 @@ export function NavMain() {
                       <div className="hidden group-data-[collapsible=icon]:block">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
+                          <Link to = {nav.url}>
+
                             <SidebarMenuButton tooltip={nav.title}>
                               
-                              <Link to = {nav.url}>
                               {nav.icon && <nav.icon />}
-                              <span>{nav.title}</span></Link>
+                              <span>{nav.title}</span>
                               {/* <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" /> */}
                             </SidebarMenuButton>
+                            </Link>
                           </DropdownMenuTrigger>
                           {/* <DropdownMenuContent
                             side={isMobile ? "bottom" : "right"}
@@ -104,6 +106,7 @@ export function NavMain() {
                       </div>
                       <Collapsible className="group/collapsible block group-data-[collapsible=icon]:hidden">
                         <CollapsibleTrigger asChild>
+                              <Link to = {nav.url}>
                           <SidebarMenuButton
                             className="hover:text-foreground active:text-foreground hover:bg-[var(--primary)]/10 active:bg-[var(--primary)]/10"
                             tooltip={nav.title}>
@@ -114,6 +117,7 @@ export function NavMain() {
                             {/* </a> */}
                             {/* <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" /> */}
                           </SidebarMenuButton>
+                            </Link>
                         </CollapsibleTrigger>
                         
                       </Collapsible>
