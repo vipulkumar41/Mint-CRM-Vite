@@ -1,97 +1,180 @@
-import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
+// import React, { useState } from "react";
+// import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+// import { ClipboardList, Plus, Users, Landmark } from "lucide-react";
+// import CreateTaskForm from "./createTaskForm";
+// import ViewTask from "./viewTask";
+// import EmptyStateScreen from "@/components/emptyScreen";
+// import { useNavigate } from "react-router";
+
+// const tabsData = [
+//   {
+//     value: "myTasks",
+//     trigger: "My Tasks",
+//     title: "Manage Your Tasks Here",
+//     description: "Create, assign, and complete your tasks efficiently.",
+//     icon: ClipboardList,
+//   },
+//   {
+//     value: "collaborations",
+//     trigger: "Collaborations",
+//     title: "Manage Your Task Collaborations Here",
+//     description: "Create Tasks and stay updated on the leads you're collaborating on.",
+//     icon: Users,
+//   },
+//   {
+//     value: "teamTasks",
+//     trigger: "Team Tasks",
+//     title: "Manage Team Tasks Here",
+//     description: "Keep track of all tasks assigned to and within your team.",
+//     icon: Landmark,
+//   },
+// ];
+
+// const Tasks: React.FC = () => {
+//   const [showCreateForm, setShowCreateForm] = useState<boolean>(false);
+// const navigate = useNavigate();
+
+//   return (
+//     <div>
+//       <div className="flex-1 flex w-full items-center">
+//         {showCreateForm ? (
+//           <CreateTaskForm />
+//         ) : (
+//           <div className="flex-1 flex flex-col p-4 justify-center items-center pb-16">
+//       <Tabs defaultValue="myTasks" className="w-full">
+//         <TabsList className="bg-gray-100 dark:bg-gray-800">
+//           {tabsData.map((tab) => (
+//             <TabsTrigger key={tab.value} value={tab.value}>
+//               {tab.trigger}
+//             </TabsTrigger>
+//           ))}
+//         </TabsList>
+//         <div className="justify-start">
+//           {tabsData.map((tab) => (
+//             <TabsContent key={tab.value} value={tab.value}>
+//               <EmptyStateScreen
+//                 title={tab.title}
+//                 description={tab.description}
+//                 icon={tab.icon}
+//   onButtonClick={() => navigate('/tasks/create')}
+//                 buttonText="Create Task"
+//               />
+//             </TabsContent>
+//           ))}
+//         </div>
+//       </Tabs>
+//     </div>
+//         )}
+//       </div>
+//       {/* <ViewTask /> */}
+//     </div>
+//   );
+// };
+
+// export default Tasks;
+
+
+
+import React, { Fragment, useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ClipboardList, Plus, Users, Landmark } from "lucide-react";
-import CreateTaskForm from "./createTaskForm";
-import ViewTask from "./viewTask";
+import { ClipboardList, Users, Landmark, Filter } from "lucide-react";
+import EmptyStateScreen from "@/components/emptyScreen";
+import { useNavigate, Outlet } from "react-router-dom"; // Import Outlet
+import tasksData from "./data/tasks.json"; 
+import { DataTable } from './table/data-table';
+import { columns } from './table/columns';
+import Cascade from '@/components/cascade';
+const tabsData = [
+  {
+    value: "myTasks",
+    trigger: "My Tasks",
+    title: "Manage Your Tasks Here",
+    description: "Create, assign, and complete your tasks efficiently.",
+    icon: ClipboardList,
+  },
+  {
+    value: "collaborations",
+    trigger: "Collaborations",
+    title: "Manage Your Task Collaborations Here",
+    description: "Create Tasks and stay updated on the leads you're collaborating on.",
+    icon: Users,
+  },
+  {
+    value: "teamTasks",
+    trigger: "Team Tasks",
+    title: "Manage Team Tasks Here",
+    description: "Keep track of all tasks assigned to and within your team.",
+    icon: Landmark,
+  },
+];
 
-// Reusable EmptyStateScreen component
-interface EmptyStateScreenProps {
-  title: string;
-  description: string;
-  icon: React.ElementType;
-  onButtonClick?: () => void;
-  buttonText?: string;
-}
-
-const EmptyStateScreen: React.FC<EmptyStateScreenProps> = ({
-  title,
-  description,
-  icon: Icon,
-  onButtonClick,
-  buttonText,
-}) => (
-  <div className="flex flex-col items-center text-center max-w-sm mx-auto">
-    <div className="p-3 mb-4 bg-gray-100 rounded-lg dark:bg-gray-800">
-      <Icon className="w-8 h-8 text-gray-600 dark:text-gray-400" />
-    </div>
-    <h2 className="text-2xl font-semibold mb-2">{title}</h2>
-    <p className="text-gray-500 dark:text-gray-400 mb-6">{description}</p>
-    {onButtonClick && (
-      <Button
-        className="flex items-center justify-center gap-2 px-5 py-2.5 text-white font-medium rounded-lg shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
-        onClick={onButtonClick}
-        variant="secondary"
-      >
-        <Plus className="w-5 h-5" />
-        <span>{buttonText}</span>
-      </Button>
-    )}
-  </div>
-);
+const tasks = tasksData;
 
 const Tasks: React.FC = () => {
-  const [showCreateForm, setShowCreateForm] = useState<boolean>(false);
+  const navigate = useNavigate();
+    const [isSheetOpen, setIsSheetOpen] = useState<boolean>(true);
+  const [selectedTodoId, setSelectedTodoId] = useState<string | null>('todo-1');
+
+  const handleOpenSheet = (id: string) => {
+    setSelectedTodoId(id);
+    setIsSheetOpen(true);
+  };
+
+  const handleCloseSheet = () => {
+    setIsSheetOpen(false);
+    setSelectedTodoId(null);
+  };
+
+
+  // Determine if a child route is active. If so, render the Outlet.
+  // This is a simple check; a more robust solution might use useMatch.
+  const isChildRouteActive = window.location.pathname.endsWith('/create') || window.location.pathname.endsWith('/view');
+
+  if (isChildRouteActive) {
+    return <Outlet />; // Render the nested route component (e.g., CreateTaskForm)
+  }
 
   return (
-    <div>
-
-
-        <div className="flex-1 flex w-full items-center">
-          {showCreateForm ? (
-            <CreateTaskForm />
-          ) : (
-                <div className="flex-1 flex flex-col p-4 justify-center items-center pb-16">
-      <Tabs defaultValue="myTasks" className="w-full">
-        <TabsList className="bg-gray-100 dark:bg-gray-800">
-          <TabsTrigger value="myTasks">My Tasks</TabsTrigger>
-          <TabsTrigger value="collaborations">Collaborations</TabsTrigger>
-          <TabsTrigger value="teamTasks">Team Tasks</TabsTrigger>
-        </TabsList>
+  <div>
+      <div className="flex-1 flex w-full items-center">
+        <div className="flex-1 flex flex-col p-4 justify-center items-center pb-16">
+          <Tabs defaultValue="myTasks" className="w-full">
+            <TabsList className="bg-gray-100 dark:bg-gray-800">
+              {tabsData.map((tab) => (
+                <TabsTrigger key={tab.value} value={tab.value}>
+                  {tab.trigger}
+                </TabsTrigger>
+              ))}
+            </TabsList>
             <div className="justify-start">
               <TabsContent value="myTasks">
-                <EmptyStateScreen
-                  title="Manage Your Tasks Here"
-                  description="Create, assign, and complete your tasks efficiently."
-                  icon={ClipboardList}
-                  onButtonClick={() => setShowCreateForm(true)}
-                  buttonText="Create Task"
-                />
+                {tasks.length > 0 ? (
+                  <Fragment>
+                  <DataTable data={tasks} columns={columns} />
+                        <Cascade
+        isOpen={isSheetOpen}
+        onClose={handleCloseSheet}
+      >
+        <div>sdcfksncjksndjknsdjnjsdnj</div>
+        </Cascade>
+                  </Fragment>
+                ) : (
+                  <EmptyStateScreen
+                    title="Manage Your Tasks Here"
+                    description="Create, assign, and complete your tasks efficiently."
+                    icon={ClipboardList}
+                    onButtonClick={() => navigate("/tasks/create")}
+                    buttonText="Create Task"
+                  />
+                )}
               </TabsContent>
-              <TabsContent value="collaborations">
-                <EmptyStateScreen
-                  title="Manage Your Task Collaborations Here"
-                  description="Create Tasks and stay updated on the leads you're collaborating on."
-                  icon={Users}
-                                    onButtonClick={() => setShowCreateForm(true)}
-                  buttonText="Create Task"
-                />
-              </TabsContent>
-              <TabsContent value="teamTasks">
-                <EmptyStateScreen
-                  title="Manage Team Tasks Here"
-                  description="Keep track of all tasks assigned to and within your team."
-                  icon={Landmark}
-                                    onButtonClick={() => setShowCreateForm(true)}
-                  buttonText="Create Task"
-                />
-              </TabsContent>
+              {/* Render other tabs here */}
+              <TabsContent value="collaborations">...</TabsContent>
+              <TabsContent value="teamTasks">...</TabsContent>
             </div>
-            </Tabs>
-            </div>
-          )}
+          </Tabs>
         </div>
-        {/* <ViewTask /> */}
+      </div>
     </div>
   );
 };

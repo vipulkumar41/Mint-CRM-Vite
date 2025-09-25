@@ -10,7 +10,7 @@ import { ThemeCustomizerPanel } from "@/components/theme-customizer";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
 import Search from "./search";
-import BreadcrumbComponent from "./breadcrumb";
+import BreadcrumbComponent from "@/components/layout/breadcrumb/breadcrumbComponent";
 
 export function SiteHeader() {
   const { toggleSidebar } = useSidebar();
@@ -23,7 +23,7 @@ export function SiteHeader() {
         </Button>
         <Separator orientation="vertical" className="mx-2 data-[orientation=vertical]:h-4" />
 {/* <Search></Search> */}
-<BreadcrumbComponent></BreadcrumbComponent>
+        <BreadcrumbComponent/>
 
 
         <div className="ml-auto flex items-center gap-2">

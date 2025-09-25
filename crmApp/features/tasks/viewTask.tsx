@@ -167,7 +167,7 @@ const ViewTask: React.FC = () => {
   const visibleComments = showAllComments ? allComments : allComments.slice(0, 6);
 
   return (
-    <div className="flex-1 p-8 bg-gray-50 dark:bg-gray-900 overflow-auto">
+    <div className="flex-1 bg-gray-50 dark:bg-gray-900 overflow-auto">
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 h-full flex flex-col">
         {/* --- Top Bar --- */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">

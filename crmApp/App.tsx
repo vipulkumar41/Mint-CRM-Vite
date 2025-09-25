@@ -6,6 +6,7 @@ import CrmRoutes from '@/route';
 import {  SidebarProvider } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/layout/sidebar/app-sidebar";
 import { SiteHeader } from '@/components/layout/header';
+import BreadcrumbUpdater from './components/layout/breadcrumb/breadcrumbUpdater';
 // export default function Layout({ children }: { children: React.ReactNode }) {
 //   return (
 //     <SidebarProvider>
@@ -22,6 +23,7 @@ const Layout: React.FC = () => {
   return (
     // <main className='bg-background relative flex w-full flex-1 flex-col md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2'>
 <main>
+  <BreadcrumbUpdater/>
 <SidebarProvider style={
         {
           "--sidebar-width": "calc(var(--spacing) * 64)",

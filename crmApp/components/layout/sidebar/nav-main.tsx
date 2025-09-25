@@ -110,11 +110,9 @@ export function NavMain() {
                           <SidebarMenuButton
                             className="hover:text-foreground active:text-foreground hover:bg-[var(--primary)]/10 active:bg-[var(--primary)]/10"
                             tooltip={nav.title}>
-                              {/* <a href = {nav.url}> */}
 
                             {nav.icon && <nav.icon />}
                             <span>{nav.title}</span>
-                            {/* </a> */}
                             {/* <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" /> */}
                           </SidebarMenuButton>
                             </Link>
